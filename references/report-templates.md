@@ -141,6 +141,26 @@ How inputs are fed to both builds, how outputs are compared, declared tolerances
 | Path | SHA-256 | Machine type (verified) |
 ```
 
+## Verdict shape (Phase 8)
+
+Keep the final answer short and falsifiable. Example:
+
+```markdown
+**Verdict: feasible with constraints.** ExampleTool 4.2 (x64, PE, MSVC 19.3x)
+rebuilds natively from the vendored source; ARM64 build runs all CLI workflows.
+
+- Approach: rebuild (option 2). Emulation rejected — the app links a vendor
+  x64 driver that Windows on ARM does not translate.
+- Verified: import/export, batch run, config round-trip (18/18 tests).
+- Not supported: USB dongle licensing (no ARM64 driver from vendor). **Blocker.**
+- Build: `cmake -B build -A ARM64`; artifacts `build/ExampleTool.exe` (ARM64,
+  SHA-256 …), no x64 modules in output tree.
+- Limit: 9% slower on the hash benchmark (AVX2 path rewritten with Highway).
+```
+
+Name the blocker in one line. Do not bury it under a success summary, and do not
+claim a capability you did not exercise.
+
 ## Evidence record convention
 
 When citing a location, use one consistent form so a reviewer can re-check it:

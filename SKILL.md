@@ -2,7 +2,7 @@
 name: x86-to-arm64-porting
 description: Port, reimplement, or assess x86/x64 software for an ARM64 target (Windows on ARM, Linux AArch64, macOS Apple Silicon, Android arm64-v8a). Use for feasibility verdicts, choosing between emulation / rebuild / clean-room / shim / binary translation, diagnosing ABI and SIMD porting hazards, and evidence-based verification of the result.
 metadata:
-  version: "2"
+  version: "2.1"
   author: leksarodic
 ---
 
@@ -25,6 +25,15 @@ evaluate them:
 
 A decompiler report is **not** source code. An emulated run is **not** a port.
 Compiling for ARM64 is **not** compatibility.
+
+## When not to use this
+
+Skip this skill — and say so — for: reviewing the architecture of a normal source
+tree, writing a brand-new ARM64 application from scratch (nothing to port),
+performance tuning on hardware that is already ARM64, or estimating a port from a
+filename alone. Use it when a real x86/x64 artifact, build, or dependency graph
+must cross into ARM64.
+
 
 ## Non-negotiables
 
@@ -167,9 +176,10 @@ failures, and gaps. "It launches" is not equivalence.
 Verdict; chosen architecture and why; verified vs unsupported features; build
 and run instructions for the target; dependency and license inventory; test
 report and known limits; reproducible build steps and artifact hashes; files and
-commits touched. Only call it **native ARM64** when the executable *and* every
-required native module are built for the target. Only call it **compatible**
-when the behavior was tested.
+commits touched. Follow the verdict shape in `references/report-templates.md`.
+Only call it **native ARM64** when the executable *and* every required native
+module are built for the target. Only call it **compatible** when the behavior was
+tested.
 
 ## Anti-patterns
 

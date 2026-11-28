@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1 — 2026-11-28
+
+- Added `scripts/validate-skill.py`: frontmatter, reference integrity, link
+  resolution, path/token leak checks, SKILL.md size budget.
+- Added CI (`.github/workflows/validate.yml`) running the checker on push and PR.
+- Added a "when not to use" fence so the skill is not applied to ordinary source
+  review or greenfield ARM64 work.
+- Added a verdict template to `references/report-templates.md`, with a rule that
+  blockers appear in one line rather than under a success summary.
+
 ## 2.0 — 2026-11-28
 
 Restructured for agent use. Content is the same discipline; the shape is what

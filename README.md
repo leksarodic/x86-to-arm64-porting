@@ -7,39 +7,27 @@ It answers one question honestly: **can this program work on ARM64, and what is
 the least fragile way to get there?** Then it holds the agent to evidence while
 doing the work.
 
-The repo contains a skill directory: `SKILL.md` plus `references/`. It works
-as-is with OpenCode, Claude Code, or any agent that discovers
-`<skills-dir>/<id>/SKILL.md`.
-
-> Repo name: `x86-to-arm64-porting-skill`
-> Skill ID: `x86-to-arm64-porting` (taken from the install directory name)
-> The two differ on purpose — clone into a directory named after the skill ID,
-> as the commands below do.
+The repo *is* the skill directory: `SKILL.md` plus `references/`. Clone it
+straight into a skills folder and it loads as-is.
 
 ## Install
 
 ```sh
 # OpenCode / Agent Skills
-git clone https://github.com/leksarodic/x86-to-arm64-porting-skill.git \
+git clone https://github.com/leksarodic/x86-to-arm64-porting.git \
   ~/.agents/skills/x86-to-arm64-porting
 
 # Claude Code
-git clone https://github.com/leksarodic/x86-to-arm64-porting-skill.git \
+git clone https://github.com/leksarodic/x86-to-arm64-porting.git \
   ~/.claude/skills/x86-to-arm64-porting
 
 # Project-local (shared with the repo you are porting)
-git clone https://github.com/leksarodic/x86-to-arm64-porting-skill.git \
+git clone https://github.com/leksarodic/x86-to-arm64-porting.git \
   .opencode/skills/x86-to-arm64-porting
 ```
 
 The directory name becomes the skill ID, so keep it `x86-to-arm64-porting`.
 Updating is a `git pull` in the installed directory.
-
-To use it from a local copy instead:
-
-```sh
-cp -R . ~/.agents/skills/x86-to-arm64-porting
-```
 
 ## What it does
 
@@ -54,8 +42,8 @@ Six outcomes, evaluated in order of fragility — not preference:
 | 5 | Binary translation engine | Instruction-level fidelity is required |
 | 6 | No-go / partial scope | A critical component cannot be reproduced |
 
-The skill is built to let options 1 and 2 win whenever they honestly can, and to
-say "no" with evidence when they cannot.
+The skill lets options 1 and 2 win whenever they honestly can, and says "no" with
+evidence when they cannot.
 
 ## Contents
 
@@ -64,7 +52,9 @@ say "no" with evidence when they cannot.
 | `SKILL.md` | Mission, six-question triage, eight phases with exit criteria, anti-patterns, deliverables |
 | `references/platform-and-engine-notes.md` | Per-OS emulation reality, native build paths, FEX-Emu / Box64 / qemu-user / Rosetta / Prism / ARM64EC, artifact-verification commands |
 | `references/abi-hazards.md` | Data model, ABI, weak-memory, alignment, page-size and exec-memory traps; x86→ARM64 instruction mapping |
-| `references/report-templates.md` | Templates for intake, dependency map, behavior spec, compatibility matrix, decision, test report |
+| `references/report-templates.md` | Templates for intake, dependency map, behavior spec, compatibility matrix, decision, test report, verdict |
+| `scripts/validate-skill.py` | Checks frontmatter, reference integrity, stale links and path leaks |
+| `.github/workflows/validate.yml` | Runs the checker on every push and pull request |
 
 ## When it triggers
 
@@ -73,6 +63,9 @@ say "no" with evidence when they cannot.
 - "Why does this crash on ARM but not x86?"
 - "Can this be ported at all?" — feasibility verdicts with a blocker report
 - ABI, SIMD, or page-size problems after a cross-architecture build
+
+Not for: reviewing an ordinary source tree's architecture, building a new ARM64
+project from scratch, or tuning performance on hardware that is already ARM64.
 
 ## Design notes
 
@@ -91,9 +84,19 @@ say "no" with evidence when they cannot.
 - **Hard evidence rules.** Facts, inferences, hypotheses and unknowns stay
   labeled. A decompiler report is not source; an emulated run is not a port.
 
+## Validate
+
+```sh
+python3 scripts/validate-skill.py
+```
+
+No dependencies. Checks that the frontmatter declares a name and description,
+that every `references/` file is both linked and present, that file links in this
+README resolve, and that no local absolute paths leaked into the instructions.
+CI runs the same script.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
 Author: leksarodic
-
