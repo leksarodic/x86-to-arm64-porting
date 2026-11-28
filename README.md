@@ -87,13 +87,15 @@ project from scratch, or tuning performance on hardware that is already ARM64.
 ## Validate
 
 ```sh
-python3 scripts/validate-skill.py
+python3 scripts/validate-skill.py            # local: warnings only for dir mismatch
+python3 scripts/validate-skill.py <repo-id>  # strict: frontmatter name must match
 ```
 
 No dependencies. Checks that the frontmatter declares a name and description,
 that every `references/` file is both linked and present, that file links in this
-README resolve, and that no local absolute paths leaked into the instructions.
-CI runs the same script.
+README resolve, that no local absolute paths or credentials leaked into the
+instructions, and that `SKILL.md` stays within its line budget. CI runs the same
+script in strict mode.
 
 ## License
 

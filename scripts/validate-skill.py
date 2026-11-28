@@ -90,7 +90,7 @@ def linked_paths(text, prefix):
     return set(re.findall(re.escape(prefix) + r"([A-Za-z0-9._/-]+\.md)", text))
 
 
-def check_skill():
+def check_skill(expected=None):
     if not os.path.exists(SKILL):
         fail("SKILL.md is missing")
         return ""
@@ -107,9 +107,15 @@ def check_skill():
     if not name:
         fail("frontmatter is missing `name`")
     else:
-        expected = os.path.basename(ROOT)
-        if name != expected:
-            fail(f"frontmatter name '{name}' != skill directory '{expected}'")
+        directory = os.path.basename(ROOT)
+        if expected:
+            if name != expected:
+                fail(f"frontmatter name '{name}' != expected '{expected}'")
+        elif name != directory:
+            warn(
+                f"installed under '{directory}'; the skill ID will be "
+                f"'{directory}', not '{name}' from the frontmatter"
+            )
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
             fail(f"name '{name}' is not lowercase kebab-case")
 
@@ -185,7 +191,8 @@ def check_leaks(paths):
 
 
 def main():
-    skill_text = check_skill()
+    expected = sys.argv[1] if len(sys.argv) > 1 else None
+    skill_text = check_skill(expected)
     check_references(skill_text)
     check_readme()
     check_leaks([SKILL, README] + [

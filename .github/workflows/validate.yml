@@ -18,4 +18,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate skill package
-        run: python3 scripts/validate-skill.py
+        run: python3 scripts/validate-skill.py "${{ github.event.repository.name }}"
