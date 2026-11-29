@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1 — 2026-11-29
+
+- CI moved to `actions/checkout@v7` and `actions/setup-python@v7` (both run on
+  Node 24), clearing the Node 20 deprecation annotation.
+- Added `.github/dependabot.yml` with a monthly check on action pins.
+
 ## 2.1 — 2026-11-28
 
 - Added `scripts/validate-skill.py`: frontmatter, reference integrity, link
